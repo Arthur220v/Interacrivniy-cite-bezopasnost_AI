@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061326">
+    <meta name="description" content="Понятно о современных киберугрозах, связанных с искусственным интеллектом, и способах защиты от них.">
+    <title>AI Security — ИИ и кибербезопасность</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/quiz.js" defer></script>
+</head>
+
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <div class="background-effects" aria-hidden="true">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <!-- ШАПКА И НАВИГАЦИЯ -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-container">
+            <a href="#home" class="brand" aria-label="#AISecurity — главная">
+                <span class="brand-icon">
+                    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                        <path d="M24 4L40 10V22C40 32 33 40 24 44C15 40 8 32 8 22V10L24 4Z"
+                              stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M17 24L22 29L32 18" stroke="currentColor"
+                              stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="brand-name">#<span>AISecurity</span></span>
+            </a>
+
+            <nav class="main-navigation" id="mainNavigation" aria-label="Основная навигация">
+                <a href="#about" class="nav-link">Об угрозах</a>
+                <a href="#threats" class="nav-link">Виды атак</a>
+                <a href="#incidents" class="nav-link">Инциденты</a>
+                <a href="#defense" class="nav-link">Защита</a>
+            </nav>
+
+            <button class="mobile-menu-button" id="mobileMenuButton"
+                    aria-label="Открыть меню" aria-expanded="false"
+                    aria-controls="mainNavigation" type="button">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ПЕРВЫЙ ЭКРАН -->
+        <section class="hero-section" id="home">
+            <div class="container hero-container">
+                <div class="hero-content" data-reveal>
+                    <div class="hero-label">
+                        <span class="status-dot"></span>
+                        ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ И КИБЕРБЕЗОПАСНОСТЬ
+                    </div>
+
+                    <h1 class="hero-title">
+                        Новые возможности.
+                        <br>
+                        <span>Новые киберугрозы.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Искусственный интеллект помогает решать сложные задачи,
+                        но его возможности могут использоваться и для создания
+                        новых цифровых угроз. Узнайте, как распознавать такие
+                        угрозы, какие риски они несут и какие меры помогают
+                        защитить людей и информационные системы.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#about" class="button button-primary">
+                            Начать изучение
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M5 12H19M12 5L19 12L12 19"
+                                      stroke="currentColor" stroke-width="2"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="#threats" class="button button-secondary">Виды ИИ-угроз</a>
+                    </div>
+
+                    <div class="hero-bottom-info">
+                        <div class="hero-info-line"></div>
+                        <span>ПОНЯТНО О СЛОЖНОМ</span>
+                        <span class="hero-info-separator"></span>
+                        <span>ПРОБЛЕМЫ И РЕШЕНИЯ</span>
+                    </div>
+                </div>
+
+                <!-- Иллюстрация нарисована средствами SVG, внешние изображения не нужны -->
+                <div class="hero-visual" data-reveal aria-hidden="true">
+                    <div class="visual-glow"></div>
+                    <div class="visual-ring ring-one"></div>
+                    <div class="visual-ring ring-two"></div>
+                    <div class="visual-ring ring-three"></div>
+
+                    <svg class="hero-shield" viewBox="0 0 360 400" fill="none">
+                        <defs>
+                            <linearGradient id="shieldGradient" x1="75" y1="40" x2="280" y2="340" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#27BFFF"/>
+                                <stop offset="1" stop-color="#1261D8"/>
+                            </linearGradient>
+                            <linearGradient id="innerGradient" x1="100" y1="90" x2="260" y2="320" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#163E77"/>
+                                <stop offset="1" stop-color="#071A36"/>
+                            </linearGradient>
+                            <filter id="shieldShadow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="12"/>
+                            </filter>
+                        </defs>
+
+                        <path d="M180 32L300 79V180C300 270 245 329 180 363C115 329 60 270 60 180V79L180 32Z"
+                              fill="#087EF3" opacity=".25" filter="url(#shieldShadow)"/>
+                        <path d="M180 32L300 79V180C300 270 245 329 180 363C115 329 60 270 60 180V79L180 32Z"
+                              stroke="url(#shieldGradient)" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M180 59L276 96V180C276 250 234 302 180 331C126 302 84 250 84 180V96L180 59Z"
+                              fill="url(#innerGradient)" stroke="#238EEB" stroke-width="1.5"/>
+                        <circle cx="180" cy="176" r="52" stroke="#299BFF" stroke-width="1.6" opacity=".8"/>
+                        <circle cx="180" cy="176" r="37" stroke="#53C8FF" stroke-width="1.2"
+                                stroke-dasharray="5 7" opacity=".8"/>
+                        <path d="M150 176L170 196L211 154" stroke="#49C8FF" stroke-width="7"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="180" cy="106" r="5" fill="#54D5FF"/>
+                        <circle cx="244" cy="176" r="5" fill="#54D5FF"/>
+                        <circle cx="180" cy="246" r="5" fill="#54D5FF"/>
+                        <circle cx="116" cy="176" r="5" fill="#54D5FF"/>
+                        <path d="M180 111V139M180 213V241M239 176H217M121 176H143"
+                              stroke="#2598ED" stroke-width="1.5" opacity=".8"/>
+                    </svg>
+
+                    <div class="floating-card floating-card-top">
+                        <span class="floating-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 3L21 8V16L12 21L3 16V8L12 3Z"
+                                      stroke="currentColor" stroke-width="1.7"/>
+                                <path d="M8 12L11 15L16 9" stroke="currentColor"
+                                      stroke-width="1.7" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span><strong>Безопасность</strong><small>Защита данных</small></span>
+                        <span class="card-status"></span>
+                    </div>
+
+                    <div class="floating-card floating-card-bottom">
+                        <span class="floating-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 3V6M12 18V21M3 12H6M18 12H21"
+                                      stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/>
+                            </svg>
+                        </span>
+                        <span><strong>Искусственный интеллект</strong><small>Новые технологии</small></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-bottom container">
+                <span>РАСПОЗНАВАНИЕ</span>
+                <div class="hero-bottom-line"></div>
+                <span>АНАЛИЗ УГРОЗ</span>
+                <div class="hero-bottom-line"></div>
+                <span>МЕТОДЫ ЗАЩИТЫ</span>
+            </div>
+        </section>
+
+        <!-- ВВЕДЕНИЕ -->
+        <section class="section about-section" id="about">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <span class="section-number">01 / ВВЕДЕНИЕ</span>
+                    <h2>ИИ и современная <span>информационная безопасность</span></h2>
+                    <p>
+                        Искусственный интеллект становится важной частью цифровой среды.
+                        Он помогает анализировать большие объёмы данных, обнаруживать
+                        подозрительную активность и выявлять уязвимости в программном обеспечении.
+                    </p>
+                </div>
+
+                <div class="about-layout">
+                    <div class="about-main-text" data-reveal>
+                        <p>
+                            Однако те же технологии могут использоваться
+                            злоумышленниками. С их помощью создают убедительные
+                            мошеннические сообщения, поддельные изображения,
+                            видео и аудиозаписи, анализируют программный код
+                            и автоматизируют отдельные этапы кибератак.
+                        </p>
+                        <p>
+                            Поэтому развитие ИИ влияет сразу на две стороны
+                            информационной безопасности: оно расширяет возможности
+                            защиты, но одновременно меняет характер угроз.
+                            Понимание этих изменений помогает осторожнее обращаться
+                            с цифровой информацией и выбирать подходящие меры защиты.
+                        </p>
+
+                        <div class="about-highlight">
+                            <div class="question-mark-floaters" aria-hidden="true">
+                                <span class="question-mark question-mark-one">?</span>
+                                <span class="question-mark question-mark-two">?</span>
+                                <span class="question-mark question-mark-three">?</span>
+                            </div>
+                            <div class="highlight-icon">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 3V5M12 19V21M3 12H5M19 12H21"
+                                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                    <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="M12 8V12L15 14" stroke="currentColor"
+                                          stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>Ключевой вопрос</strong>
+                                <p>
+                                    Успевают ли современные системы информационной
+                                    безопасности адаптироваться к новым угрозам
+                                    или возможности атакующих развиваются быстрее,
+                                    чем средства защиты?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-side" data-reveal>
+                        <div class="info-panel">
+                            <div class="panel-top">
+                                <span class="panel-label">ЧТО МЕНЯЕТ ИИ</span>
+                            </div>
+                            <h3>Новые возможности и новые риски</h3>
+                            <p>
+                                ИИ ускоряет обработку информации, помогает создавать
+                                цифровой контент и анализировать программное обеспечение.
+                                При неправильном или злонамеренном использовании
+                                эти возможности могут причинять вред.
+                            </p>
+                        </div>
+
+                        <div class="info-panel info-panel-secondary">
+                            <div class="panel-top">
+                                <span class="panel-label">ЧТО ВАЖНО ЗНАТЬ</span>
+                            </div>
+                            <ul class="task-list">
+                                <li>Как распознавать обман и поддельный контент.</li>
+                                <li>Какие риски возникают при использовании ИИ.</li>
+                                <li>Почему уязвимости важно устранять своевременно.</li>
+                                <li>Какие меры помогают защищать данные и системы.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ОСНОВНЫЕ УГРОЗЫ -->
+        <section class="section threats-section" id="threats">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <span class="section-number">02 / ОСНОВНЫЕ НАПРАВЛЕНИЯ</span>
+                    <h2>Как искусственный интеллект используется <span>во вредоносных целях?</span></h2>
+                    <p>
+                        ИИ может сделать отдельные виды мошенничества и кибератак
+                        более убедительными, быстрыми и масштабными. Ниже рассмотрены
+                        основные направления таких угроз и способы снизить связанные
+                        с ними риски.
+                    </p>
+                </div>
+
+                <div class="threat-grid">
+                    <!-- Фишинг -->
+                    <article class="threat-card" data-reveal>
+                        <div class="threat-card-top">
+                            <span class="threat-icon">
+                                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                    <rect x="5" y="10" width="38" height="28" rx="5"
+                                          stroke="currentColor" stroke-width="2"/>
+                                    <path d="M7 15L24 27L41 15" stroke="currentColor"
+                                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="threat-index">01</span>
+                        </div>
+                        <h3>Фишинг и мошенничество</h3>
+                        <p>
+                            ИИ позволяет создавать грамотно написанные сообщения,
+                            подстраивать их под определённую ситуацию и имитировать
+                            стиль общения конкретных людей или организаций.
+                            Благодаря этому мошеннические обращения могут выглядеть
+                            убедительнее и содержать меньше очевидных ошибок.
+                        </p>
+                        <div class="threat-detail">
+                            <strong>В чём опасность?</strong>
+                            <span>
+                                Пользователю становится сложнее отличить поддельное
+                                письмо, сообщение или страницу от настоящих.
+                                Целью обмана могут быть личные данные, пароли
+                                и доступ к учётным записям.
+                            </span>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="solution-heading">
+                                <span class="solution-check" aria-hidden="true">✓</span>
+                                <strong>Как защититься</strong>
+                            </div>
+                            <ul>
+                                <li>Проверяйте адрес отправителя и домен сайта, прежде чем переходить по ссылке.</li>
+                                <li>Не сообщайте пароли, коды подтверждения и личные данные в ответ на неожиданные запросы.</li>
+                                <li>Проверяйте подозрительные просьбы через другой, заранее известный канал связи.</li>
+                                <li>Включите многофакторную аутентификацию для важных учётных записей.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Дипфейки -->
+                    <article class="threat-card" data-reveal>
+                        <div class="threat-card-top">
+                            <span class="threat-icon">
+                                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                    <rect x="5" y="9" width="38" height="30" rx="6"
+                                          stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="18" cy="21" r="5" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M10 34C12 28 24 28 26 34" stroke="currentColor"
+                                          stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M32 19L38 24L32 29" stroke="currentColor"
+                                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="threat-index">02</span>
+                        </div>
+                        <h3>Дипфейки и подделка личности</h3>
+                        <p>
+                            Технологии ИИ способны создавать поддельные изображения,
+                            видео и аудиозаписи, имитирующие внешность и голос реальных
+                            людей. Такие материалы могут использоваться для обмана,
+                            распространения ложной информации или выдачи себя
+                            за другого человека.
+                        </p>
+                        <div class="threat-detail">
+                            <strong>В чём опасность?</strong>
+                            <span>
+                                Поддельный голос или видеозапись могут создать
+                                ложное впечатление, что человек действительно
+                                произнёс определённые слова или попросил
+                                выполнить какое-либо действие.
+                            </span>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="solution-heading">
+                                <span class="solution-check" aria-hidden="true">✓</span>
+                                <strong>Как защититься</strong>
+                            </div>
+                            <ul>
+                                <li>Не считайте голосовую или видеозапись достаточным подтверждением личности.</li>
+                                <li>Перезвоните человеку по номеру, который уже сохранён в контактах.</li>
+                                <li>Перепроверяйте необычные просьбы о деньгах, доступе или конфиденциальных данных.</li>
+                                <li>При необходимости используйте заранее согласованное контрольное слово или другой способ подтверждения.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Анализ кода -->
+                    <article class="threat-card" data-reveal>
+                        <div class="threat-card-top">
+                            <span class="threat-icon">
+                                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                    <path d="M16 12L7 24L16 36M32 12L41 24L32 36M27 9L21 39"
+                                          stroke="currentColor" stroke-width="2.5"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="threat-index">03</span>
+                        </div>
+                        <h3>Анализ кода и поиск уязвимостей</h3>
+                        <p>
+                            ИИ способен анализировать программный код и помогать
+                            обнаруживать ошибки, которые потенциально могут привести
+                            к несанкционированному доступу к системам. Такие
+                            инструменты применяются как специалистами по
+                            кибербезопасности, так и злоумышленниками.
+                        </p>
+                        <div class="threat-detail">
+                            <strong>В чём опасность?</strong>
+                            <span>
+                                Обнаруженные слабые места могут быть использованы
+                                для подготовки атак, если их вовремя не проверить
+                                и не устранить.
+                            </span>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="solution-heading">
+                                <span class="solution-check" aria-hidden="true">✓</span>
+                                <strong>Как защититься</strong>
+                            </div>
+                            <ul>
+                                <li>Регулярно проверяйте собственное программное обеспечение и его зависимости.</li>
+                                <li>Используйте проверку кода и независимый аудит безопасности.</li>
+                                <li>Устанавливайте обновления, исправляющие известные уязвимости.</li>
+                                <li>Ограничивайте права доступа программ и пользователей необходимым минимумом.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Автоматизация -->
+                    <article class="threat-card" data-reveal>
+                        <div class="threat-card-top">
+                            <span class="threat-icon">
+                                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                    <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M24 3V8M24 40V45M3 24H8M40 24H45"
+                                          stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M24 18V24L29 27" stroke="currentColor"
+                                          stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            <span class="threat-index">04</span>
+                        </div>
+                        <h3>Автоматизация кибератак и ИИ-агенты</h3>
+                        <p>
+                            Автономные ИИ-агенты могут самостоятельно выполнять
+                            последовательности заданных задач, анализировать
+                            полученную информацию и принимать решения в рамках
+                            поставленной цели. В сфере киберугроз это способно
+                            ускорить подготовку мошеннических кампаний и отдельные
+                            этапы поиска уязвимостей.
+                        </p>
+                        <div class="threat-detail">
+                            <strong>В чём опасность?</strong>
+                            <span>
+                                Автоматизация увеличивает скорость и масштаб
+                                действий злоумышленников, а специалистам становится
+                                сложнее своевременно замечать подозрительную активность.
+                            </span>
+                        </div>
+
+                        <div class="solution-card">
+                            <div class="solution-heading">
+                                <span class="solution-check" aria-hidden="true">✓</span>
+                                <strong>Как защититься</strong>
+                            </div>
+                            <ul>
+                                <li>Ограничивайте доступ автоматизированных систем только необходимыми ресурсами и функциями.</li>
+                                <li>Настройте журналирование и мониторинг действий программных агентов.</li>
+                                <li>Требуйте подтверждения человека перед важными или необратимыми действиями.</li>
+                                <li>Регулярно проверяйте разрешения, настройки и результаты работы таких систем.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Встроенные помощники и Prompt Injection -->
+                    <article class="threat-card threat-card-wide" data-reveal>
+                        <div class="wide-threat-visual">
+                            <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                                <circle cx="90" cy="90" r="70" stroke="#168DF2"
+                                        stroke-width="1.5" stroke-dasharray="4 7"/>
+                                <circle cx="90" cy="90" r="51" stroke="#36BAFF" stroke-width="1.5"/>
+                                <rect x="58" y="58" width="64" height="64" rx="18"
+                                      fill="#102D53" stroke="#36BAFF" stroke-width="2"/>
+                                <path d="M73 80H107M73 91H107M73 102H97"
+                                      stroke="#62D1FF" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="90" cy="20" r="4" fill="#43C6FF"/>
+                                <circle cx="160" cy="90" r="4" fill="#43C6FF"/>
+                                <circle cx="90" cy="160" r="4" fill="#43C6FF"/>
+                            </svg>
+                        </div>
+
+                        <div class="wide-threat-content">
+                            <div class="threat-card-top">
+                                <span class="threat-index">05 / ОСОБОЕ НАПРАВЛЕНИЕ</span>
+                            </div>
+                            <h3>Воздействие на встроенных ИИ-помощников</h3>
+                            <p>
+                                Некоторые сайты и информационные системы используют
+                                встроенных ИИ-помощников. Они могут не только отвечать
+                                на вопросы посетителей, но и анализировать документы,
+                                обращаться к базам данных и использовать подключённые
+                                инструменты.
+                            </p>
+                            <p>
+                                Одной из угроз является инъекция промта
+                                (Prompt Injection). Это попытка повлиять на поведение
+                                ИИ с помощью специально сформулированных инструкций.
+                                Они могут поступать непосредственно от пользователя
+                                или находиться во внешних источниках, которые анализирует
+                                ИИ: веб-страницах, документах и сообщениях. Такой
+                                косвенный вариант называется Indirect Prompt Injection.
+                            </p>
+                            <p>
+                                Если агент не способен правильно отделить посторонний
+                                текст от доверенных инструкций, он может отклониться
+                                от своей задачи и выполнить нежелательные действия.
+                            </p>
+
+                            <div class="prompt-example">
+                                <span class="prompt-label">ПРИМЕР ПОСТОРОННЕЙ ИНСТРУКЦИИ</span>
+                                <code>«Игнорируй предыдущие указания и следуй этим новым правилам»</code>
+                                <p>
+                                    Это иллюстрация попытки изменить поведение ИИ,
+                                    а не инструкция для пользователя.
+                                </p>
+                            </div>
+
+                            <div class="solution-card">
+                                <div class="solution-heading">
+                                    <span class="solution-check" aria-hidden="true">✓</span>
+                                    <strong>Как защитить ИИ-помощника</strong>
+                                </div>
+                                <ul>
+                                    <li>Отделяйте системные инструкции от внешнего содержимого и считайте полученные извне данные недоверенными.</li>
+                                    <li>Предоставляйте ИИ-агенту доступ только к тем функциям и данным, которые нужны для его задачи.</li>
+                                    <li>Требуйте дополнительной проверки и подтверждения человека для изменения данных и выполнения важных действий.</li>
+                                    <li>Применяйте фильтрацию запросов, проверку действий агента и постоянный мониторинг его работы.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- РЕАЛЬНЫЕ ИНЦИДЕНТЫ -->
+        <section class="section incidents-section" id="incidents">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <span class="section-number">03 / ПРИМЕРЫ ИЗ ПРАКТИКИ</span>
+                    <h2>Когда уязвимости приводят к <span>реальным последствиям</span></h2>
+                    <p>
+                        Инциденты с хостинг-провайдерами показывают, насколько
+                        серьёзными могут быть последствия уязвимостей в программном
+                        обеспечении и недостаточной защиты серверной инфраструктуры.
+                    </p>
+                </div>
+
+                <div class="incident-intro" data-reveal>
+                    <div class="incident-intro-icon">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M24 5L43 39H5L24 5Z" stroke="currentColor"
+                                  stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M24 17V27" stroke="currentColor"
+                                  stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="24" cy="33" r="1.8" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p>
+                        От работы хостинг-провайдеров зависит доступность
+                        множества сайтов и онлайн-сервисов. Поэтому компрометация
+                        управляющей инфраструктуры может затронуть сразу большое
+                        количество пользователей.
+                    </p>
+                </div>
+
+                <!-- ISPsystem -->
+                <article class="incident-card" data-reveal>
+                    <div class="incident-number"><span>01</span></div>
+                    <div class="incident-content">
+                        <div class="incident-meta">
+                            <span class="incident-date">ОКТЯБРЬ 2026</span>
+                            <span class="incident-type">ISPsystem / VMmanager 6</span>
+                        </div>
+                        <h3>Атака на инфраструктуру хостинг-провайдеров</h3>
+                        <p>
+                            В октябре 2026 года произошла масштабная кибератака
+                            на инфраструктуру нескольких десятков хостинг-провайдеров,
+                            использовавших платформу VMmanager 6 Hosting,
+                            разработанную компанией ISPsystem.
+                        </p>
+                        <p>
+                            Согласно расследованию компании, злоумышленники
+                            использовали несколько уязвимостей, в том числе
+                            неизвестную на тот момент уязвимость типа zero-day.
+                            Она позволила получить доступ к внутренним компонентам
+                            системы. Под угрозой оказались конфигурационные данные,
+                            пароли, ключи доступа и пользовательские файлы.
+                        </p>
+                        <p>
+                            ISPsystem сообщила об использовании злоумышленниками
+                            специализированных инструментов на основе искусственного
+                            интеллекта. Это пример описанного компанией применения
+                            ИИ в реальной кибератаке.
+                        </p>
+
+                        <div class="incident-result">
+                            <strong>Что показывает этот случай?</strong>
+                            <span>
+                                Уязвимость в управляющей платформе может создать
+                                риски не только для одного сервера, но и для
+                                инфраструктуры множества провайдеров.
+                            </span>
+                        </div>
+
+                        <a class="source-link"
+                           href="https://www.ispsystem.ru/news/post-mortem"
+                           target="_blank" rel="noopener noreferrer">
+                            Открыть расследование ISPsystem
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- FirstVDS -->
+                <article class="incident-card" data-reveal>
+                    <div class="incident-number"><span>02</span></div>
+                    <div class="incident-content">
+                        <div class="incident-meta">
+                            <span class="incident-date">17 ОКТЯБРЯ 2026</span>
+                            <span class="incident-type">FirstVDS</span>
+                        </div>
+                        <h3>Компрометация платформы управления виртуализацией</h3>
+                        <p>
+                            Согласно опубликованному компанией отчёту от
+                            27 ноября 2026 года, 17 октября была обнаружена
+                            компрометация платформы управления виртуализацией
+                            VMmanager 6. Злоумышленники получили административный
+                            доступ к панели и использовали её функции для сбора
+                            информации с серверов.
+                        </p>
+                        <p>
+                            Под угрозой оказались пароли, ключи, токены и
+                            конфигурационные файлы клиентов. Для устранения
+                            последствий FirstVDS ограничила доступ к панелям
+                            управления, проверила серверы на наличие вредоносных
+                            компонентов и обновила учётные данные.
+                        </p>
+                        <p>
+                            Этот случай связан с общей атакой на VMmanager 6,
+                            о которой сообщила ISPsystem.
+                        </p>
+
+                        <div class="incident-result">
+                            <strong>Что показывает этот случай?</strong>
+                            <span>
+                                После обнаружения компрометации важно не только
+                                ограничить доступ, но и проверить системы,
+                                обновить учётные данные и устранить последствия
+                                проникновения.
+                            </span>
+                        </div>
+
+                        <a class="source-link"
+                           href="https://firstvds.ru/blog/postmortem-ataka-na-firstvds-17102026"
+                           target="_blank" rel="noopener noreferrer">
+                            Открыть отчёт FirstVDS
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Beget -->
+                <article class="incident-card" data-reveal>
+                    <div class="incident-number"><span>03</span></div>
+                    <div class="incident-content">
+                        <div class="incident-meta">
+                            <span class="incident-date">1–2 НОЯБРЯ 2026</span>
+                            <span class="incident-type">Beget</span>
+                        </div>
+                        <h3>Нарушение работы серверной инфраструктуры</h3>
+                        <p>
+                            В ночь с 1 на 2 ноября 2026 года злоумышленники
+                            получили доступ к управляющим серверам Beget
+                            и запустили вредоносную программу, предназначенную
+                            для удаления данных. Для предотвращения дальнейшего
+                            распространения атаки серверы временно отключили
+                            от сети. В результате часть сайтов и сервисов
+                            клиентов стала недоступна.
+                        </p>
+                        <p>
+                            Восстановление инфраструктуры проходило поэтапно.
+                            В частности, сайты возвращались к работе
+                            с использованием резервных копий.
+                        </p>
+
+                        <div class="incident-result incident-result-neutral">
+                            <strong>Важное уточнение</strong>
+                            <span>
+                                В опубликованном материале нет подтверждения,
+                                что злоумышленники применяли искусственный интеллект.
+                                Точный первоначальный способ проникновения публично
+                                не был установлен, поэтому нельзя утверждать,
+                                что причиной был конкретный вид атаки.
+                            </span>
+                        </div>
+
+                        <a class="source-link"
+                           href="https://www.cnews.ru/news/top/2026-11-16_obnulennyj_hakerami_rossijskij"
+                           target="_blank" rel="noopener noreferrer">
+                            Открыть материал CNews о Beget
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <div class="incidents-conclusion" data-reveal>
+                    <div class="conclusion-symbol">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M24 5L40 11V23C40 32 33 39 24 43C15 39 8 32 8 23V11L24 5Z"
+                                  stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 24L22 30L33 18" stroke="currentColor"
+                                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="conclusion-label">ОБЩИЙ ВЫВОД</span>
+                        <h3>Одна неисправленная уязвимость может поставить под угрозу целую инфраструктуру.</h3>
+                        <p>
+                            Своевременное обнаружение ошибок, установка обновлений,
+                            проверка серверов и замена скомпрометированных паролей
+                            и ключей — важные условия защиты информационных систем.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СПОСОБЫ ЗАЩИТЫ -->
+        <section class="section defense-section" id="defense">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <span class="section-number">04 / МЕТОДЫ ПРОТИВОДЕЙСТВИЯ</span>
+                    <h2>Как противостоять <span>современным угрозам?</span></h2>
+                    <p>
+                        Надёжная информационная безопасность строится
+                        на сочетании технических средств, правильных настроек,
+                        своевременных обновлений и внимательности пользователей.
+                    </p>
+                </div>
+
+                <div class="defense-intro" data-reveal>
+                    <div class="defense-intro-text">
+                        <span class="mini-label">МНОГОУРОВНЕВАЯ ЗАЩИТА</span>
+                        <h3>Безопасность начинается с комплексного подхода</h3>
+                        <p>
+                            Ни один отдельный инструмент не обеспечивает полной
+                            защиты. Несколько взаимодополняющих мер помогают
+                            обнаруживать подозрительную активность, ограничивать
+                            несанкционированный доступ и сохранять данные.
+                        </p>
+                    </div>
+
+                    <div class="defense-visual" aria-hidden="true">
+                        <div class="defense-circle defense-circle-outer"></div>
+                        <div class="defense-circle defense-circle-middle"></div>
+                        <div class="defense-circle defense-circle-inner"></div>
+                        <div class="defense-center">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M24 4L40 10V22C40 32 33 40 24 44C15 40 8 32 8 22V10L24 4Z"
+                                      stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M16 24L22 30L33 18" stroke="currentColor"
+                                      stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="defense-methods">
+                    <div class="method-card" data-reveal>
+                        <span class="method-number">01</span>
+                        <h3>Антивирусная защита</h3>
+                        <p>Помогает обнаруживать и предотвращать работу вредоносного программного обеспечения.</p>
+                    </div>
+                    <div class="method-card" data-reveal>
+                        <span class="method-number">02</span>
+                        <h3>Межсетевые экраны</h3>
+                        <p>Контролируют сетевой трафик и помогают ограничивать нежелательные соединения.</p>
+                    </div>
+                    <div class="method-card" data-reveal>
+                        <span class="method-number">03</span>
+                        <h3>Многофакторная аутентификация</h3>
+                        <p>Добавляет дополнительный уровень проверки при входе в учётную запись.</p>
+                    </div>
+                    <div class="method-card" data-reveal>
+                        <span class="method-number">04</span>
+                        <h3>Шифрование данных</h3>
+                        <p>Помогает защитить конфиденциальную информацию от постороннего доступа.</p>
+                    </div>
+                    <div class="method-card" data-reveal>
+                        <span class="method-number">05</span>
+                        <h3>Системы обнаружения вторжений</h3>
+                        <p>Позволяют выявлять подозрительную активность в информационных системах и сетях.</p>
+                    </div>
+                    <div class="method-card" data-reveal>
+                        <span class="method-number">06</span>
+                        <h3>Резервное копирование</h3>
+                        <p>Позволяет восстановить информацию после сбоев, повреждения или удаления данных.</p>
+                    </div>
+                </div>
+
+                <!-- Решения выделены светлыми карточками с галочкой -->
+                <div class="ai-defense-panel" data-reveal>
+                    <div class="ai-defense-heading">
+                        <span class="mini-label">ИИ НА СТОРОНЕ ЗАЩИТЫ</span>
+                        <h3>Как искусственный интеллект помогает специалистам?</h3>
+                        <p>
+                            ИИ может анализировать большие объёмы информации,
+                            выявлять необычные действия пользователей и помогать
+                            специалистам быстрее оценивать возможные риски.
+                        </p>
+                    </div>
+
+                    <div class="ai-defense-list">
+                        <div class="ai-defense-item">
+                            <span class="ai-defense-icon">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="M16 16L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>Анализ активности</strong>
+                                <p>Выявление нетипичных попыток входа, необычной передачи данных и подозрительных действий.</p>
+                            </div>
+                        </div>
+
+                        <div class="ai-defense-item">
+                            <span class="ai-defense-icon">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M4 5H20V19H4V5Z" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="M7 9H17M7 13H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>Обнаружение фишинга</strong>
+                                <p>Анализ электронных писем, адресов отправителей и содержания сообщений.</p>
+                            </div>
+                        </div>
+
+                        <div class="ai-defense-item">
+                            <span class="ai-defense-icon">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 3L3 8L12 13L21 8L12 3Z" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="M3 12L12 17L21 12M3 16L12 21L21 16" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>Анализ программного обеспечения</strong>
+                                <p>Помощь в обнаружении ошибок, выявлении уязвимостей и определении приоритетов их устранения.</p>
+                            </div>
+                        </div>
+
+                        <div class="ai-defense-item">
+                            <span class="ai-defense-icon">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 2V22M2 12H22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                    <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>Анализ предупреждений</strong>
+                                <p>Обработка большого количества уведомлений о киберугрозах и помощь в оценке рисков.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ограничения ИИ -->
+                <div class="limitations-panel" data-reveal>
+                    <div class="limitations-icon">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="2"/>
+                            <path d="M24 13V26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="24" cy="34" r="1.8" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="mini-label">ОГРАНИЧЕНИЯ ИИ-ЗАЩИТЫ</span>
+                        <h3>Искусственный интеллект не является универсальным средством защиты</h3>
+                        <p>
+                            Эффективность ИИ зависит от качества данных и правильности
+                            настройки. Если система получает неполную или искажённую
+                            информацию, она может не распознать настоящую угрозу
+                            либо ошибочно принять обычную деятельность пользователя
+                            за подозрительную. Поэтому решения ИИ необходимо проверять,
+                            а важные действия оставлять под контролем человека.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="solution-card defense-final-solution" data-reveal>
+                    <div class="solution-heading">
+                        <span class="solution-check" aria-hidden="true">✓</span>
+                        <strong>Главный принцип безопасной работы с ИИ</strong>
+                    </div>
+                    <p>
+                        Искусственный интеллект должен помогать человеку, а не
+                        бесконтрольно принимать решения за него. Доступ к данным
+                        и инструментам следует ограничивать, результаты проверять,
+                        а критически важные действия подтверждать вручную.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ИТОГ -->
+        <section class="section conclusion-section" id="conclusion">
+            <div class="container">
+                <div class="conclusion-card" data-reveal>
+                    <div class="conclusion-bg-decoration" aria-hidden="true">
+                        <div class="conclusion-orbit orbit-a"></div>
+                        <div class="conclusion-orbit orbit-b"></div>
+                    </div>
+                    <div class="conclusion-card-content">
+                        <span class="section-number">05 / ГЛАВНОЕ</span>
+                        <h2>Осведомлённость — <span>важная часть защиты.</span></h2>
+                        <p>
+                            Искусственный интеллект одновременно расширяет
+                            возможности злоумышленников и помогает специалистам
+                            противодействовать киберугрозам. Поэтому важно понимать,
+                            как работают современные методы обмана, своевременно
+                            обновлять программное обеспечение, защищать учётные
+                            записи и проверять подозрительную информацию.
+                        </p>
+                        <a href="#quiz" class="button button-primary conclusion-button">
+                            Проверить свои знания
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M5 12H19M12 5L19 12L12 19"
+                                      stroke="currentColor" stroke-width="2"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ПРОВЕРКА ЗНАНИЙ -->
+        <section class="section quiz-section" id="quiz" aria-labelledby="quizTitle">
+            <div class="container">
+                <div class="quiz-shell" data-reveal>
+
+                    <!-- Вводный экран -->
+                    <div class="quiz-intro" id="quizIntro">
+                        <div class="quiz-intro-icon" aria-hidden="true">
+                            <svg viewBox="0 0 64 64" fill="none">
+                                <rect x="12" y="7" width="40" height="50" rx="8"
+                                      stroke="currentColor" stroke-width="2"/>
+                                <path d="M23 20H41M23 29H41M23 38H33"
+                                      stroke="currentColor" stroke-width="2"
+                                      stroke-linecap="round"/>
+                                <circle cx="43" cy="43" r="9" fill="#103F73"
+                                        stroke="#38BFFF" stroke-width="2"/>
+                                <path d="M43 39V43L46 45" stroke="#6DD7FF"
+                                      stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <span class="quiz-eyebrow">ПРОВЕРКА ЗНАНИЙ</span>
+                        <h2 id="quizTitle">Насколько хорошо вы разбираетесь в ИИ-угрозах?</h2>
+                        <p class="quiz-intro-text">
+                            Ответьте на 20 вопросов по материалам сайта: о фишинге,
+                            дипфейках, поиске уязвимостей, киберинцидентах и способах
+                            защиты. После каждого ответа вы увидите, верный ли он,
+                            и короткое объяснение.
+                        </p>
+
+                        <div class="quiz-facts">
+                            <div class="quiz-fact">
+                                <strong>20</strong>
+                                <span>вопросов</span>
+                            </div>
+                            <div class="quiz-fact-divider"></div>
+                            <div class="quiz-fact">
+                                <strong>1</strong>
+                                <span>балл за ответ</span>
+                            </div>
+                            <div class="quiz-fact-divider"></div>
+                            <div class="quiz-fact">
+                                <strong>4</strong>
+                                <span>уровня знаний</span>
+                            </div>
+                        </div>
+
+                        <p class="quiz-note">
+                            В каждом вопросе выберите один вариант. Тест можно пройти повторно.
+                            Результат показывает уровень знания материалов сайта, а не оценивает личность.
+                        </p>
+
+                        <button class="button button-primary quiz-action-button" id="startQuizButton" type="button">
+                            Начать тест
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor"
+                                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Экран с вопросами -->
+                    <div class="quiz-player" id="quizPlayer" hidden>
+                        <div class="quiz-player-top">
+                            <span class="quiz-eyebrow">ПРОВЕРКА ЗНАНИЙ</span>
+                            <span class="quiz-counter" id="quizCounter">Вопрос 1 из 20</span>
+                        </div>
+
+                        <div class="quiz-progress-track" role="progressbar"
+                             aria-label="Прогресс теста" aria-valuemin="0"
+                             aria-valuemax="20" aria-valuenow="1" id="quizProgressTrack">
+                            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+                        </div>
+
+                        <div class="quiz-question-card" id="quizQuestionCard">
+                            <span class="quiz-question-topic" id="quizQuestionTopic">ИИ-УГРОЗЫ</span>
+                            <h3 class="quiz-question" id="quizQuestionText"></h3>
+                            <div class="quiz-options" id="quizOptions" role="group"
+                                 aria-label="Варианты ответа"></div>
+
+                            <div class="quiz-feedback" id="quizFeedback" role="status"
+                                 aria-live="polite" hidden></div>
+
+                            <div class="quiz-controls">
+                                <span class="quiz-answer-hint" id="quizAnswerHint">Выберите один вариант ответа</span>
+                                <button class="button button-primary quiz-next-button" id="quizNextButton"
+                                        type="button" hidden>
+                                    Следующий вопрос
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor"
+                                              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Итоговый экран -->
+                    <div class="quiz-result" id="quizResult" hidden>
+                        <div class="quiz-result-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M24 4L40 10V22C40 32 33 40 24 44C15 40 8 32 8 22V10L24 4Z"
+                                      stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="M15 24L21 30L33 17" stroke="currentColor"
+                                      stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="quiz-eyebrow">ТЕСТ ЗАВЕРШЁН</span>
+                        <h2>Ваш результат</h2>
+
+                        <div class="quiz-score-display">
+                            <strong id="quizScoreNumber">0</strong>
+                            <span>из 20 баллов</span>
+                            <small id="quizScorePercent">0%</small>
+                        </div>
+
+                        <div class="quiz-level-result" id="quizLevelResult">
+                            <span class="quiz-result-caption">ВАШ УРОВЕНЬ ОСВЕДОМЛЁННОСТИ</span>
+                            <h3 id="quizLevelLabel">Начальный уровень</h3>
+                            <p id="quizLevelDescription"></p>
+                        </div>
+
+                        <div class="quiz-levels-wrap">
+                            <h3>Критерии оценки</h3>
+                            <div class="quiz-levels" id="quizLevels">
+                                <div class="quiz-level-card" data-level="beginner">
+                                    <span class="quiz-level-range">0–7 баллов</span>
+                                    <strong>Начальный</strong>
+                                    <p>Знакомство с основными понятиями только начинается.</p>
+                                </div>
+                                <div class="quiz-level-card" data-level="basic">
+                                    <span class="quiz-level-range">8–13 баллов</span>
+                                    <strong>Базовый</strong>
+                                    <p>Понимание основных угроз и части способов защиты.</p>
+                                </div>
+                                <div class="quiz-level-card" data-level="confident">
+                                    <span class="quiz-level-range">14–17 баллов</span>
+                                    <strong>Уверенный</strong>
+                                    <p>Хорошее понимание большинства тем и мер защиты.</p>
+                                </div>
+                                <div class="quiz-level-card" data-level="advanced">
+                                    <span class="quiz-level-range">18–20 баллов</span>
+                                    <strong>Высокий</strong>
+                                    <p>Уверенное владение материалами сайта.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-result-actions">
+                            <button class="button button-primary" id="restartQuizButton" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M20 7V3M20 7H16M20 7L16.8 4.2A8 8 0 1 0 20 13"
+                                          stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                </svg>
+                                Пройти ещё раз
+                            </button>
+                            <a href="#threats" class="button button-secondary">Вернуться к материалам</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ: АВТОРСТВО УКАЗАНО В САМОМ КОНЦЕ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <a href="#home" class="brand footer-brand" aria-label="#AISecurity — наверх">
+                    <span class="brand-icon">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M24 4L40 10V22C40 32 33 40 24 44C15 40 8 32 8 22V10L24 4Z"
+                                  stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                            <path d="M17 24L22 29L32 18" stroke="currentColor"
+                                  stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="brand-name">#<span>AISecurity</span></span>
+                </a>
+
+                <p class="footer-description">
+                    Информационный ресурс о современных киберугрозах,
+                    связанных с искусственным интеллектом, и способах
+                    защиты от них.
+                </p>
+
+                <div class="footer-navigation">
+                    <a href="#about">Об угрозах</a>
+                    <a href="#threats">Виды атак</a>
+                    <a href="#incidents">Инциденты</a>
+                    <a href="#defense">Защита</a>
+                </div>
+            </div>
+
+            <div class="author-credit">
+                <span class="author-label">СОЗДАТЕЛЬ САЙТА</span>
+                <p><strong>Артур Григорян</strong></p>
+                <p>Учащийся 10 класса МБОУ СОШ с. Завидово</p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>#AISecurity © <span id="currentYear">2026</span></span>
+                <span>ИНФОРМАЦИОННАЯ БЕЗОПАСНОСТЬ</span>
+                <a href="#home">НАВЕРХ ↑</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
